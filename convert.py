@@ -18,6 +18,7 @@ converter = OpenCC("tw2sp")
 trans_dict = {
     "script": {  # 脚本修正
         "shell_language=\"zh-TW\"": "shell_language=\"zh-CN\"",
+        "Shell_LANG=\"\"": "Shell_LANG=\"1\"",
         "YAWAsau/backup_script": f"lingcraft/{proj_name}",
         "安装档": "安装包",
         "遗失": "丢失",

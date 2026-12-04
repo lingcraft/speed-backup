@@ -19,7 +19,7 @@ trans_dict = {
     "script": {  # 脚本修正
         "shell_language=\"zh-TW\"": "shell_language=\"zh-CN\"",
         "Shell_LANG=\"\"": "Shell_LANG=\"1\"",
-        "YAWAsau/backup_script": f"lingcraft/{proj_name}",
+        src_repo.full_name: my_repo.full_name,
         "安装档": "安装包",
         "遗失": "丢失",
         "重新开机套用": "重启生效",
@@ -70,7 +70,7 @@ trans_dict = {
 }
 trans_regex = {  # 正则修正
     "readme": {
-        "YAWAsau/backup_script(?=.*下载)": f"lingcraft/{proj_name}"
+        f"{src_repo.full_name}(?=.*下载)": my_repo.full_name
     }
 }
 suffixes = (".sh", ".conf", "_List")
@@ -171,7 +171,7 @@ def update_readme():
     if insert_idx is not None:
         content = [
             "本仓库为**简体中文修正版**，对原脚本中**部分专有名词**进行了**修正**，脚本执行逻辑无任何修改，具体使用哪个版本请自行决定，**原版**可前往这里下载：",
-            "> 原版：[backup_script](https://github.com/YAWAsau/backup_script) 。",
+            f"> 原版：[backup_script](https://github.com/{src_repo.full_name}) 。",
             "",
             "简体中文版使用 Github Action 自动构建，每小时执行1次，所以在原仓库发布新 release 后，不会立马更新简体版。",
             ""
